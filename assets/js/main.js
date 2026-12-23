@@ -1,3 +1,7 @@
+/* MattrixToppers waitlist v3 — settled page.
+Film lives in assets/js/film.js (window.MTFilm); this file owns the page,
+gift line, 2-step form, consented draft and submission.
+Without JS the native form POSTs to /waitlist-api.php with both steps visible. */
 (function () {
 "use strict";
 var CONSENT_VERSION = "2026-12-24-v3";
@@ -24,19 +28,21 @@ if (timer) clearTimeout(timer);
 throw err;
 });
 }
+/* ---------- Replay with sound (permanent) ---------- */
 var replayBtn = document.getElementById("replay-film");
 var filmNote = document.getElementById("film-note");
 if (replayBtn) {
 replayBtn.addEventListener("click", function () {
 if (window.MTFilm && typeof window.MTFilm.replay === "function") {
 if (filmNote) filmNote.hidden = true;
-try { window.MTFilm.replay(); } catch (e) {  }
+try { window.MTFilm.replay(); } catch (e) { /* film lane owns failures */ }
 } else if (filmNote) {
 filmNote.textContent = "The film isn’t available right now. The waitlist below still works.";
 filmNote.hidden = false;
 }
 });
 }
+/* ---------- Gift line: only when the server says the window is active ---------- */
 var giftLine = document.getElementById("gift-line");
 if (giftLine && window.fetch) {
 fetchJSON("/waitlist-api.php?campaign=1", { method: "GET" }, 10000)
@@ -63,8 +69,9 @@ if (msLeft < 2147483647) {
 setTimeout(function () { giftLine.hidden = true; giftLine.textContent = ""; }, msLeft);
 }
 })
-.catch(function () {  });
+.catch(function () { /* no gift line unless eligibility is established */ });
 }
+/* ---------- Form ---------- */
 var form = document.getElementById("waitlist-form");
 if (!form || !window.fetch) return;
 form.noValidate = true; // JS shows exact inline messages; native validation stays for no-JS.
@@ -125,6 +132,7 @@ return d.length >= 6 && d.length <= 14 && (cc.length + d.length) >= 8 &&
 (cc.length + d.length) <= 15;
 }
 function phoneE164() { return countryCode.value + phoneDigits(); }
+/* ----- Step navigation (values are kept; nothing is sent on Continue) ----- */
 var currentStep = 1;
 function showStep(n, focusEl) {
 currentStep = n;
@@ -165,6 +173,8 @@ countryCode.addEventListener("change", scheduleDraftSave);
 adult.addEventListener("change", function () {
 clearError(adultError, null); scheduleDraftSave();
 });
+/* ----- Consented draft: adult + switch ON + one complete valid contact,
+saved once after 800ms idle. No keystroke stream, no blur upload. ----- */
 var draftTimer = null;
 var draftGeneration = 0;      // bumped on switch-off/delete/submit: late writes are dropped + cleaned
 var draftSaved = false;
@@ -284,6 +294,7 @@ draftSwitch.setAttribute("aria-checked", "false");
 }
 deleteDraft();
 });
+/* ----- Resume a saved draft on this device (raw contact never shown in the banner) ----- */
 var resumeData = null;
 fetchJSON("/draft-api.php", {
 method: "POST",
@@ -295,7 +306,7 @@ if (r.ok && d && (d.email || d.phone)) {
 resumeData = d;
 $("draft-resume").hidden = false;
 }
-}).catch(function () {  });
+}).catch(function () { /* no draft endpoint / no draft: stay silent */ });
 $("delete-draft-resume").addEventListener("click", function () {
 resumeData = null;
 $("draft-resume").hidden = true;
@@ -329,6 +340,7 @@ setDraftIndicator(true, "Draft saved. You can finish here within 24 hours.");
 $("draft-resume").hidden = true;
 showStep(1, email);
 });
+/* ----- Step 2 helpers ----- */
 var about = $("about"), aboutCount = $("about-count");
 about.addEventListener("input", function () {
 aboutCount.textContent = about.value.length + " / 300";
@@ -337,6 +349,7 @@ var goal = $("goal"), goalFiguring = $("goal-figuring");
 goalFiguring.addEventListener("change", function () {
 goal.disabled = goalFiguring.checked;
 });
+/* ----- Submit ----- */
 var sending = false;
 var redirectTimer = null;
 var idempotencyKey = null;
@@ -363,7 +376,34 @@ if (busy && b === activeBtn) { b.dataset.label = b.textContent; b.textContent = 
 if (!busy && b.dataset.label) { b.textContent = b.dataset.label; delete b.dataset.label; }
 });
 }
+var JOINED_KEY = "mt-waitlist-joined-v1";
+var joinedView = $("joined");
+function markJoined() { try { localStorage.setItem(JOINED_KEY, "1"); } catch (e) {} }
+function hasJoined() { try { return localStorage.getItem(JOINED_KEY) === "1"; } catch (e) { return false; } }
+if (hasJoined() && joinedView) {
+form.hidden = true;
+var dr = $("draft-resume"); if (dr) dr.hidden = true;
+joinedView.hidden = false;
+}
+var shareBtn = $("share-btn"), shareStatus = $("share-status");
+if (shareBtn) shareBtn.addEventListener("click", function () {
+var shareData = { title: "MattrixToppers", text: "I just joined the MattrixToppers waitlist — 320+ entries already in. Come join us!", url: "https://mattrixtoppers.in/" };
+if (navigator.share) { navigator.share(shareData).catch(function () {}); return; }
+var done = function () { if (shareStatus) { shareStatus.textContent = "Link copied — send it to your friends!"; shareStatus.hidden = false; } };
+if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(shareData.url).then(done, done); else done();
+});
+var joinedReplay = $("joined-replay");
+if (joinedReplay) joinedReplay.addEventListener("click", function () {
+if (window.MTFilm && typeof window.MTFilm.replay === "function") window.MTFilm.replay();
+});
+var surpriseBtn = $("surprise-btn"), surpriseReveal = $("surprise-reveal"), surpriseWa = $("surprise-wa");
+if (surpriseBtn) surpriseBtn.addEventListener("click", function () {
+surpriseBtn.hidden = true;
+if (surpriseReveal) surpriseReveal.hidden = false;
+try { var a = new Audio("/assets/audio/surprise.mp3"); a.play().catch(function () {}); } catch (e) {}
+});
 function showReceipt(data, intent, launchConsent) {
+markJoined();
 form.hidden = true;
 receipt.hidden = false;
 receiptText.textContent = launchConsent
@@ -379,6 +419,7 @@ var waUrl = safeHttpsUrl(data.whatsapp_url);
 if (waUrl) {
 receiptWaLink.href = waUrl;
 receiptWa.hidden = false;
+if (surpriseWa) surpriseWa.href = waUrl;
 }
 receiptHeading.focus();
 if (intent === "whatsapp") {

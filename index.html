@@ -29,10 +29,10 @@
 <link rel="preload" href="/assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/assets/css/film.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=3">
+<link rel="stylesheet" href="/assets/css/main.css?v=4">
 <script>window.MT_GIFT_ACTIVE=false;fetch('/waitlist-api.php?campaign=1').then(function(r){return r.json()}).then(function(d){window.MT_GIFT_ACTIVE=!!(d.campaign&&d.campaign.active)}).catch(function(){});</script>
 <script src="/assets/js/film.js" defer></script>
-<script src="/assets/js/main.js?v=3" defer></script>
+<script src="/assets/js/main.js?v=4" defer></script>
 </head>
 <body>
 
@@ -56,7 +56,7 @@
     <h1 id="page-heading">We’re coming back<span class="dot" aria-hidden="true">.</span></h1>
     <p class="sub">This time, the link stays put.</p>
     <p class="topics">Class notes, courses, live batches with creators, résumé tools and internship listings. All easier to find again.</p>
-    <p class="gift-line" id="gift-line" hidden></p>
+    <p class="entries-line"><strong>320+ entries already received</strong> — and counting.</p>
     <p class="intro-cta"><a class="btn btn-primary" href="#join">Join the waitlist</a></p>
   </section>
 
@@ -224,7 +224,7 @@
         </div>
         <input type="hidden" name="campaign" value="comeback">
 
-        <p class="wa-explain">We’ll save your place first. WhatsApp will ask whether you want to join.</p>
+        <p class="wa-explain">Once you fill the waitlist, join our community — within 24 hours our team will drop something in your email. Be ready to be our member.</p>
         <div class="actions">
           <!-- DOM order: email-only first, so pressing Enter defaults to staying.
                Visual order (CSS) puts the WhatsApp action first as primary. -->
@@ -239,9 +239,17 @@
     <section class="receipt" id="receipt" aria-labelledby="receipt-heading" hidden>
       <h3 id="receipt-heading" tabindex="-1">You’re on the list.</h3>
       <p id="receipt-text">Your place is saved.</p>
-      <p class="gift-envelope" id="gift-envelope" hidden>
-        <a class="btn btn-mango" id="gift-link" href="#">Open your surprise pack</a>
-      </p>
+      <div class="surprise" id="surprise">
+        <button type="button" class="btn btn-mango" id="surprise-btn">Open your surprise 🎁</button>
+        <div class="surprise-reveal" id="surprise-reveal" hidden>
+          <img class="surprise-mascot" src="/assets/motion/assets/mascot-small-win.svg" alt="Our mascot laughing with joy" width="220">
+          <p class="surprise-line">Cool — you are in our elite. 😎</p>
+          <p class="gift-envelope" id="gift-envelope" hidden>
+            <a class="btn btn-secondary" id="gift-link" href="#">Your surprise pack</a>
+          </p>
+          <p><a class="btn btn-primary" id="surprise-wa" href="#" rel="noreferrer">Join WhatsApp community ↗</a></p>
+        </div>
+      </div>
       <div class="wa-opening" id="wa-opening" hidden>
         <p><strong>Opening WhatsApp…</strong></p>
         <div class="wa-opening-actions">
@@ -251,6 +259,17 @@
       </div>
       <p id="receipt-wa" hidden><a id="receipt-wa-link" href="#" rel="noreferrer">Open the WhatsApp community invite</a> — joining there is your choice.</p>
       <p class="helper">Changed your mind? <a href="#remove">Remove my details</a> · <a href="#alerts">Alert settings</a></p>
+    </section>
+    <section class="joined" id="joined" aria-labelledby="joined-heading" hidden>
+      <img class="joined-mascot" src="/assets/motion/assets/mascot-wave.svg" alt="Our mascot waving" width="180">
+      <h3 id="joined-heading" tabindex="-1">Thank you for joining! 🎉</h3>
+      <p>Your place is saved. Within 24 hours our team will drop something in your email — be ready.</p>
+      <p>Share with your friends and help us reach more students like you.</p>
+      <div class="joined-actions">
+        <button type="button" class="btn btn-primary" id="share-btn">Share with friends</button>
+        <button type="button" class="btn btn-secondary" id="joined-replay">Replay the animation</button>
+      </div>
+      <p class="status" id="share-status" role="status" aria-live="polite" hidden></p>
     </section>
   </section>
 
@@ -272,10 +291,7 @@
 
   <section class="info" id="privacy" aria-labelledby="privacy-heading">
     <h2 id="privacy-heading">Privacy, simply</h2>
-    <p>When you join, we save your email and anything you chose to tell us on step 2 — your name, what you want to become, about you, and what we should send live first. We use it to hold your place, plan what to build, and, only if you ticked the box, email you once when MattrixToppers launches.</p>
-    <p>A saved draft is different: if you turn on “Save my draft for 24 hours”, we keep just your email or phone so you can finish here within 24 hours. A draft does not join the waitlist and sends no reminders. It expires after 24 hours, and turning the switch off or tapping “Delete draft” removes it. Your phone number is only for that draft and is removed when you finish joining.</p>
-    <p>We don’t sell your details. Joining signs you up for nothing else. If you open the WhatsApp invite, joining there is your choice, and we never send your form answers to WhatsApp.</p>
-    <p>Questions, or want to withdraw? Email <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a>.</p>
+    <p>We save your email and what you chose to tell us, only to hold your place and email you at launch if you asked. We don’t sell your details. <a href="/privacy.html">Full privacy details</a></p>
   </section>
 
   <section class="info" id="remove" aria-labelledby="remove-heading">
