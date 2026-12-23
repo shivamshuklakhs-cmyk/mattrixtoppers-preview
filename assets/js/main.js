@@ -364,7 +364,7 @@ surpriseAudio = document.createElement("audio");
 surpriseAudio.preload = "auto";
 surpriseAudio.setAttribute("playsinline", "");
 surpriseAudio.volume = 1;
-surpriseAudio.src = "/assets/audio/surprise.mp3";
+surpriseAudio.src = (window.MT_AUDIO_DATA && window.MT_AUDIO_DATA.surprise) || "/assets/audio/surprise.mp3";
 surpriseAudio.style.display = "none";
 document.body.appendChild(surpriseAudio);
 try { surpriseAudio.load(); } catch (e) {}

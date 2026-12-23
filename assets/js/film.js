@@ -134,7 +134,7 @@ audio = document.createElement('audio');
 audio.preload = 'auto';
 audio.setAttribute('playsinline', '');
 audio.volume = 1;
-audio.src = AUDIO + (audio.canPlayType('audio/mpeg') ? 'mp3' : 'wav');
+audio.src = (window.MT_AUDIO_DATA && window.MT_AUDIO_DATA.film) || (AUDIO + (audio.canPlayType('audio/mpeg') ? 'mp3' : 'wav'));
 audio.style.display = 'none';
 (document.body || document.documentElement).appendChild(audio);
 audio.addEventListener('error', function () {
@@ -147,7 +147,7 @@ function playAudio(retried) {
 unlockAudio();
 var a = makeAudio();
 if (a.error || a.networkState === 3) {
-try { a.src = AUDIO + (a.canPlayType('audio/mpeg') ? 'mp3' : 'wav'); a.load(); } catch (e) {}
+try { a.src = AUDIO + 'mp3'; a.load(); } catch (e) {}
 }
 a.muted = !withSound;
 a.volume = 1;
