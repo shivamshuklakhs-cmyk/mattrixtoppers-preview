@@ -248,7 +248,7 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
         return false; // unconfigured backend must never pose as success
     }
     $url = rtrim($base, '/')
-        . '/rest/v1/mt_waitlist?on_conflict=campaign_id,email_normalised';
+        . '/rest/v1/mt_waitlist';
     $body = json_encode([[
         'email_normalised' => $emailNormalised,
         'campaign_id' => $campaign,
@@ -263,7 +263,7 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
         'Content-Type: application/json',
         // Duplicate (active, withdrawn or suppressed) is ignored, never
         // updated/reactivated, and outwardly identical to a fresh save.
-        'Prefer: resolution=ignore-duplicates,return=minimal',
+        'Prefer: return=minimal',
     ];
 
     $status = 0;
