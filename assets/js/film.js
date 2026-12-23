@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-var SEEN = 'mt-wl-seen-v3', DUR = 18;
+var SEEN = 'mt-wl-seen-v3', DUR = 24;
 var ASSET = '/assets/motion/assets/', AUDIO = '/assets/audio/film-mix.';
 var gift = function () { return window.MT_GIFT_ACTIVE === true; };
 var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,17 +31,17 @@ function build() {
 if (root) return;
 root = el('div', 'mt-film');
 root.setAttribute('role', 'dialog');
-root.setAttribute('aria-label', "MattrixToppers short film: You're early. 18 seconds.");
+root.setAttribute('aria-label', "MattrixToppers short film: You're early. 24 seconds.");
 var m = el('img', 'mtf-m'); m.src = '/assets/img/favicon.svg'; m.alt = ''; root.appendChild(m);
 els.entry = el('div', 'mtf-entry');
 var play = el('button', 'mtf-play');
 play.type = 'button';
-play.setAttribute('aria-label', 'Tap for a secret. Play with sound, 18 seconds.');
+play.setAttribute('aria-label', 'Tap for a secret. Play with sound, 24 seconds.');
 play.appendChild(img('mascot-head.svg', 'mtf-peek'));
 play.appendChild(el('span', 'mtf-secret', 'Tap for a secret'));
 play.appendChild(el('span', 'mtf-soundline',
 '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>' +
-'<span>Play with sound · 18 sec</span>'));
+'<span>Play with sound · 24 sec</span>'));
 play.appendChild(el('span', 'mtf-dot mtf-entry-dot'));
 play.addEventListener('click', function () { start(true); });
 var silent = el('button', 'mtf-silent', 'Play silently'); silent.type = 'button';
@@ -84,7 +84,7 @@ els.rulerWrap = rw;
 var s6 = mkScene('s6', 'mtf-s6');
 s6.appendChild(img('mascot-wave.svg', 'mtf-mascot'));
 s6.appendChild(el('p', 'mtf-big', '…without asking ‘send the link again?’'));
-els.aside = el('p', 'mtf-aside', gift() ? 'Tumhara hissa bachaya hai. Pakka.' : 'Andar milte hain. Pakka.');
+els.aside = el('p', 'mtf-aside', gift() ? 'Your share is saved. Pakka.' : 'See you inside. Pakka.');
 s6.appendChild(els.aside);
 mkScene('black', 'black');
 els.caption = el('div', 'mtf-caption');
@@ -106,11 +106,11 @@ bar.appendChild(els.soundBtn); bar.appendChild(els.pauseBtn);
 root.appendChild(bar);
 els.bar = bar;
 var tr = el('p', 'mtf-sr',
-'Transcript: Hiii! Pata tha, tum aaoge... Dil khush kar diya, sach mein. We’re still cooking. We’re getting ready. ' +
-'Ever imagined getting everything you need for class… without— ' +
-'Shhh... ye secret sirf tumhara hai. Class notes. Creator-led classes. Internships. ' +
-'Résumé tools. Learn. Grow. Earn. …without asking ‘send the link again?’ ' +
-'Oops— waitlist join kar lo na... ' + (gift() ? 'Tumhara hissa bachaya hai. Pakka.' : 'Andar milte hain. Pakka.'));
+'Transcript: Arre... you\'re early. I knew you\'d come. Still cooking... slowly. ' +
+'Getting ready... pakka. Ever imagined everything for class… without— ' +
+'Shhh... look. Class notes. Creator classes. Internships. ' +
+'Résumé tools. Learn, grow, earn. …without send the link again? ' +
+'Join us. Your hissa is saved.');
 root.appendChild(tr);
 document.body.appendChild(root);
 document.addEventListener('visibilitychange', onVis);
@@ -147,7 +147,7 @@ function playAudio(retried) {
 unlockAudio();
 var a = makeAudio();
 if (a.error || a.networkState === 3) {
-try { a.src = AUDIO + 'mp3'; a.load(); } catch (e) {}
+try { a.src = (window.MT_AUDIO_DATA && window.MT_AUDIO_DATA.film) || (AUDIO + (a.canPlayType('audio/mpeg') ? 'mp3' : 'wav')); a.load(); } catch (e) {}
 }
 a.muted = !withSound;
 a.volume = 1;
@@ -189,7 +189,7 @@ if (withSound) playAudio();
 raf = requestAnimationFrame(tick);
 }
 function onVis() { if (document.hidden && state === 'playing') pause(); }
-var SPEED = [[10.4, 0], [10.85, .5], [11.4, 1], [11.95, 2], [12.5, 3.5], [13.05, 5], [13.55, 5], [14.35, 0]];
+var SPEED = [[11.4, 0], [11.52, .5], [12.79, 1], [14.08, 2], [15.26, 3.5], [16.63, 5], [18.25, 5], [18.55, 0]];
 function speedAt(t) {
 if (t <= SPEED[0][0]) return 0;
 for (var i = 1; i < SPEED.length; i++) {
@@ -204,41 +204,39 @@ function defineCues() {
 var L = els.labels.children;
 cues = [
 [0.00, function () { scene('s1'); els.scenes.s1.classList.remove('drop'); }],
-[0.35, function () { caption('Hiii! Pata tha, tum aaoge...'); }],
-[1.15, function () { caption('Dil khush kar diya, sach mein.'); }],
-[1.95, function () { els.scenes.s1.classList.add('drop'); }],
-[2.08, function () { scene('black'); els.caption.className = 'mtf-caption'; }],
-[2.20, function () { scene('s2'); caption('We’re still cooking.'); }],
-[4.10, function () { scene('s3'); caption('We’re getting ready.'); }],
-[6.00, function () { scene('s4'); caption('Ever imagined getting everything you need for class…'); }],
-[7.55, function () { els.q2.classList.add('on'); caption('without—'); }],
-[8.35, function () { els.paw.classList.add('on'); }],
-[9.00, function () { scene('s5'); caption('Shhh... ye secret sirf tumhara hai.', true); }],
-[10.85, function () { L[0].classList.add('on'); }],
-[11.40, function () { L[1].classList.add('on'); }],
-[11.95, function () { L[2].classList.add('on'); }],
-[12.50, function () { L[3].classList.add('on'); }],
-[13.05, function () { L[4].classList.add('on'); }],
-[14.35, function () { els.runner.style.opacity = '0'; els.envelope.classList.add('on'); }],
-[14.80, function () { scene('s6'); caption('…without asking ‘send the link again?’'); }],
-[15.60, function () { caption('Oops— waitlist join kar lo na...'); }],
-[16.50, function () { caption(gift() ? 'Tumhara hissa bachaya hai. Pakka.' : 'Andar milte hain. Pakka.'); }],
+[0.35, function () { caption('Arre... you\'re early. I knew you\'d come.'); }],
+[2.92, function () { els.scenes.s1.classList.add('drop'); }],
+[3.00, function () { scene('black'); els.caption.className = 'mtf-caption'; }],
+[3.05, function () { scene('s2'); caption('Still cooking... slowly.'); }],
+[5.23, function () { scene('s3'); caption('Getting ready... pakka.'); }],
+[6.79, function () { scene('s4'); caption('Ever imagined everything for class…'); }],
+[9.35, function () { els.q2.classList.add('on'); caption('without—'); }],
+[9.75, function () { els.paw.classList.add('on'); }],
+[9.95, function () { scene('s5'); caption('Shhh... look.', true); }],
+[11.52, function () { L[0].classList.add('on'); caption('Class notes.'); }],
+[12.79, function () { L[1].classList.add('on'); caption('Creator classes.'); }],
+[14.08, function () { L[2].classList.add('on'); caption('Internships.'); }],
+[15.26, function () { L[3].classList.add('on'); caption('Résumé tools.'); }],
+[16.63, function () { L[4].classList.add('on'); caption('Learn, grow, earn.'); }],
+[18.55, function () { els.runner.style.opacity = '0'; els.envelope.classList.add('on'); }],
+[18.70, function () { scene('s6'); caption('…without send the link again?'); }],
+[21.01, function () { caption('Join us. Your hissa is saved.'); }],
 [DUR, function () { finish('completed'); }]
 ];
 }
 function tick() {
 if (state !== 'playing') return;
 var t = (performance.now() - t0 - pausedTotal) / 1000;
-if (withSound && audio && !audio.paused && Math.abs(audio.currentTime - t) > 0.35) {
+if (withSound && audio && !audio.paused && Math.abs(audio.currentTime - t) > 0.2) {
 t0 += (t - audio.currentTime) * 1000; t = audio.currentTime;
 }
 cues.forEach(function (c, i) { if (!fired[i] && t >= c[0]) { fired[i] = 1; c[1](); } });
-if (t >= 9 && t < 14.8) {
+if (t >= 9.95 && t < 18.7) {
 els.meter.innerHTML = speedAt(t).toFixed(1) + '×<small>SPEED</small>';
-var k = Math.min(1, Math.max(0, (t - 10.4) / 3.95));
+var k = Math.min(1, Math.max(0, (t - 11.4) / 7.15));
 var w = els.rulerWrap.clientWidth, rw = els.runner.clientWidth;
 var x = (w - rw) * (k * k * (3 - 2 * k));
-if (t > 14.1 && t < 14.35) x += 6;
+if (t > 18.3 && t < 18.55) x += 6;
 els.runner.style.transform = 'translateX(' + x + 'px)';
 els.runner.classList.toggle('running', speedAt(t) > 0.15);
 }
@@ -252,7 +250,7 @@ els.runner.style.opacity = ''; els.runner.style.transform = '';
 els.meter.innerHTML = '0.0×<small>SPEED</small>';
 els.caption.className = 'mtf-caption'; els.caption.textContent = '';
 els.slip.textContent = gift() ? '24' : '✉';
-els.aside.textContent = gift() ? 'Tumhara hissa bachaya hai. Pakka.' : 'Andar milte hain. Pakka.';
+els.aside.textContent = gift() ? 'Your share is saved. Pakka.' : 'See you inside. Pakka.';
 root.classList.remove('settling');
 }
 function start(sound) {
