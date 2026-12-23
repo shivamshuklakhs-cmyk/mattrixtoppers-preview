@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MattrixToppers — We’re coming back.</title>
-<meta name="description" content="From WhatsApp groups to a place of our own. Join the MattrixToppers waitlist for courses, creator-led batches, résumé tools and opportunities.">
+<meta name="description" content="We’re coming back. This time, the link stays put. Class notes, courses, live batches with creators, résumé tools and internship listings. Join the waitlist.">
 <link rel="canonical" href="https://mattrixtoppers.in/">
 <meta name="theme-color" content="#102E24">
 <meta name="referrer" content="no-referrer">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MattrixToppers">
 <meta property="og:title" content="MattrixToppers — We’re coming back.">
-<meta property="og:description" content="From WhatsApp groups to a place of our own. Join the MattrixToppers waitlist for courses, creator-led batches, résumé tools and opportunities.">
+<meta property="og:description" content="This time, the link stays put. Class notes, courses, live batches with creators, résumé tools and internship listings. Join the waitlist.">
 <meta property="og:url" content="https://mattrixtoppers.in/">
 <meta property="og:image" content="https://mattrixtoppers.in/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="MattrixToppers — We’re coming back. With a place of our own.">
+<meta property="og:image:alt" content="MattrixToppers — We’re coming back. This time, the link stays put.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="MattrixToppers — We’re coming back.">
-<meta name="twitter:description" content="From WhatsApp groups to a place of our own. Join the MattrixToppers waitlist for courses, creator-led batches, résumé tools and opportunities.">
+<meta name="twitter:description" content="This time, the link stays put. Join the MattrixToppers waitlist.">
 <meta name="twitter:image" content="https://mattrixtoppers.in/assets/img/og.png">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -28,86 +28,58 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css?v=2">
-<script src="/assets/js/main.js?v=2" defer></script>
-<link rel="stylesheet" href="/assets/motion/motion.css?v=2"></head>
+<link rel="stylesheet" href="/assets/css/film.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=3">
+<script>window.MT_GIFT_ACTIVE=false;fetch('/waitlist-api.php?campaign=1').then(function(r){return r.json()}).then(function(d){window.MT_GIFT_ACTIVE=!!(d.campaign&&d.campaign.active)}).catch(function(){});</script>
+<script src="/assets/js/film.js" defer></script>
+<script src="/assets/js/main.js?v=3" defer></script>
+</head>
 <body>
-<a class="skip" href="#join">Skip to the waitlist form</a>
-<noscript><style>#intro-overlay{display:none!important}</style></noscript>
-<div id="intro-overlay" role="dialog" aria-label="MattrixToppers introduction">
-  <button type="button" id="intro-skip">Skip intro</button>
 
-<header class="stage">
-  <div class="wrap stage-grid">
-    <div class="stage-copy">
-      <p class="brand"><img src="/assets/img/Signature-White.svg" alt="MattrixToppers" width="220" height="52"></p>
-      <section id="mt-stage" class="mt-stage mt-is-settled" data-mt-state="settled" aria-label="MattrixToppers introduction">
-  <div class="mt-rail" aria-hidden="true"></div>
-  <svg class="mt-nib-trail" aria-hidden="true" viewBox="0 0 100 24" preserveAspectRatio="none"><path class="mt-nib-trail-path" pathLength="1" d="M0 12 H100"/></svg>
-  <span class="mt-dot" aria-hidden="true"></span><div class="mt-floor" aria-hidden="true"></div>
-  <p class="mt-line mt-line--q">Can you send that link again?</p>
-  <p class="mt-line mt-line--reply">It’s right up there.</p>
-  <p class="mt-line mt-line--howfar">How far up?</p>
-  <p class="mt-line mt-line--found">Found it.</p>
-  <span class="mt-scrap" data-scrap="notes" aria-hidden="true">Class notes</span>
-  <span class="mt-scrap mt-scrap--batch" data-scrap="batch" aria-hidden="true">Batch link</span>
-  <span class="mt-scrap" data-scrap="internship" aria-hidden="true">Internship</span>
-  <h1 class="mt-headline"><span class="mt-headline-1">We’re coming back.</span> <span class="mt-headline-2">With a place of our own.</span></h1>
-  <svg class="mt-return" aria-hidden="true" viewBox="0 0 484 95"><path class="mt-return-path" d="M8 27 C108 22 290 7 353 26 C401 42 325 103 303 67 C281 29 410 39 476 74 L452 47 M476 74 L438 79"/></svg>
-  <div class="mt-mascot" aria-hidden="true"></div>
-  <div class="mt-speed" aria-hidden="true"><span class="mt-speed-value">0.0×</span></div>
-  <div class="mt-controls">
-    <button type="button" class="mt-btn mt-btn--sound" aria-pressed="false">Sound off</button>
-    <button type="button" class="mt-btn mt-btn--pause" aria-pressed="false" hidden>Pause</button>
-    <button type="button" class="mt-btn mt-btn--skip" hidden>Skip intro</button>
-    <button type="button" class="mt-btn mt-btn--replay">Replay with sound</button>
-  </div>
-</section>
-    </div>
+<!-- Film lane mounts its overlay here (window.MTFilm). Settled page below
+     must remain fully usable if the film never loads. -->
+<div id="mt-film"></div>
+
+<header class="topbar">
+  <p class="brand"><img src="/assets/img/Signature-White.svg" alt="MattrixToppers" width="220" height="52"></p>
+  <div class="topbar-actions">
+    <button type="button" class="btn btn-ghost" id="replay-film">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
+      Replay with sound
+    </button>
+    <p class="film-note" id="film-note" role="status" aria-live="polite" hidden></p>
   </div>
 </header>
-</div>
 
-<main class="paper">
-  <section class="wrap hero">
-    <p class="brand"><img src="/assets/img/Signature-White.svg" alt="MattrixToppers" width="220" height="52"></p>
-    <div class="hero-row">
-      <div>
-        <h1>We’re coming back.<span class="hand">With a place of our own.</span></h1>
-        <p class="hero-sub">Courses, live batches with creators, résumé tools and opportunities — one home for students. Join the waitlist and we’ll email you the launch link.</p>
-        <p><a class="btn btn-primary hero-cta" href="#join">Join the waitlist</a></p>
-      </div>
-      <img class="hero-mascot" src="/assets/motion/assets/mascot-wave.svg" alt="" width="320" height="320">
-    </div>
+<main class="page">
+  <section class="intro" aria-labelledby="page-heading">
+    <h1 id="page-heading">We’re coming back<span class="dot" aria-hidden="true">.</span></h1>
+    <p class="sub">This time, the link stays put.</p>
+    <p class="topics">Class notes, courses, live batches with creators, résumé tools and internship listings. All easier to find again.</p>
+    <p class="gift-line" id="gift-line" hidden></p>
+    <p class="intro-cta"><a class="btn btn-primary" href="#join">Join the waitlist</a></p>
   </section>
-  <div class="wrap columns">
-    <section class="story" aria-label="About the comeback">
-      <p class="lead">For the past couple of years, we’ve been with students in WhatsApp groups and communities. You’d find something useful on Monday. By Friday, you’d be asking for the link again.</p>
-      <p>We’re building a home for our courses, live batches with creators, résumé tools and opportunities. Somewhere you can pick up where you left off.</p>
-      <details class="transcript">
-        <summary>Read the opening scene as text</summary>
-        <p><strong>Student:</strong> “Can you send that link again?”</p>
-        <p><strong>Mascot:</strong> “It’s right up there.”</p>
-        <p><strong>Student:</strong> “How far up?”</p>
-        <p>The mascot races along the top of the group, past <em>Class notes</em>, a <em>Batch link</em> and an <em>Internship</em> post, catches the batch link on the way back, and draws a green return stroke with the pen nib on its tail.</p>
-        <p><strong>Mascot:</strong> “Found it.”</p>
-        <p><strong>MattrixToppers:</strong> “We’re coming back. With a place of our own.”</p>
-      </details>
-    </section>
 
-    <section class="join" id="join" aria-labelledby="join-heading">
-      <h2 id="join-heading">Get the launch link</h2>
-      <p class="join-sub">Every student is welcome — school, college, or figuring it out.</p>
+  <section class="join" id="join" aria-labelledby="join-heading">
+    <h2 class="visually-hidden" id="join-heading">Join the waitlist</h2>
 
-      <form id="waitlist-form" method="post" action="/waitlist-api.php" accept-charset="UTF-8">
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="e.g. Aarav">
-        </div>
-        <div class="field">
-          <label for="goal">What do you want to become?</label>
-          <input id="goal" name="goal" type="text" maxlength="160" required placeholder="e.g. A product designer, a CA, my own boss…">
-        </div>
+    <div class="draft-resume" id="draft-resume" hidden>
+      <p>You have a saved draft on this device.</p>
+      <button type="button" class="btn btn-secondary" id="resume-draft">Continue saved draft</button>
+      <button type="button" class="btn btn-text" id="delete-draft-resume">Delete draft</button>
+    </div>
+
+    <form id="waitlist-form" method="post" action="/waitlist-api.php" accept-charset="UTF-8">
+      <!-- Persistent saved-draft indicator: visible on both steps once saved. -->
+      <div class="draft-status" id="draft-status" hidden>
+        <p role="status" aria-live="polite"><span class="saved-dot" aria-hidden="true"></span><span id="draft-status-text">Draft saved. You can finish here within 24 hours.</span></p>
+        <button type="button" class="btn btn-text" id="delete-draft">Delete draft</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <fieldset class="step" id="step-1">
+        <legend><span class="step-count">Step 1 of 2</span> Where should we save your place?</legend>
+
         <div class="field">
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
@@ -117,16 +89,133 @@
         </div>
 
         <div class="field">
+          <label for="phone">Phone for saved draft only <span class="optional">(optional)</span></label>
+          <div class="phone-row">
+            <label class="visually-hidden" for="country-code">Country code</label>
+            <select id="country-code" name="country_code" autocomplete="tel-country-code">
+              <option value="+91" selected>India +91</option>
+              <option value="+93">Afghanistan +93</option>
+              <option value="+61">Australia +61</option>
+              <option value="+880">Bangladesh +880</option>
+              <option value="+975">Bhutan +975</option>
+              <option value="+55">Brazil +55</option>
+              <option value="+86">China +86</option>
+              <option value="+33">France +33</option>
+              <option value="+49">Germany +49</option>
+              <option value="+62">Indonesia +62</option>
+              <option value="+353">Ireland +353</option>
+              <option value="+39">Italy +39</option>
+              <option value="+81">Japan +81</option>
+              <option value="+254">Kenya +254</option>
+              <option value="+965">Kuwait +965</option>
+              <option value="+60">Malaysia +60</option>
+              <option value="+960">Maldives +960</option>
+              <option value="+52">Mexico +52</option>
+              <option value="+31">Netherlands +31</option>
+              <option value="+977">Nepal +977</option>
+              <option value="+64">New Zealand +64</option>
+              <option value="+234">Nigeria +234</option>
+              <option value="+968">Oman +968</option>
+              <option value="+92">Pakistan +92</option>
+              <option value="+63">Philippines +63</option>
+              <option value="+974">Qatar +974</option>
+              <option value="+7">Russia / Kazakhstan +7</option>
+              <option value="+966">Saudi Arabia +966</option>
+              <option value="+65">Singapore +65</option>
+              <option value="+27">South Africa +27</option>
+              <option value="+82">South Korea +82</option>
+              <option value="+94">Sri Lanka +94</option>
+              <option value="+34">Spain +34</option>
+              <option value="+46">Sweden +46</option>
+              <option value="+41">Switzerland +41</option>
+              <option value="+66">Thailand +66</option>
+              <option value="+971">UAE +971</option>
+              <option value="+44">United Kingdom +44</option>
+              <option value="+1">United States +1</option>
+              <option value="+84">Vietnam +84</option>
+            </select>
+            <input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="tel"
+                   maxlength="20" aria-describedby="phone-helper phone-error">
+          </div>
+          <p class="helper" id="phone-helper">Only used to save your draft so you can finish here. It won’t join the waitlist, won’t get reminders, and is removed when you finish joining.</p>
+          <p class="error" id="phone-error" role="alert" hidden></p>
+        </div>
+
+        <div class="check">
+          <input id="adult" name="adult_consent" type="checkbox" value="1" required
+                 aria-describedby="adult-helper adult-error">
+          <div>
+            <label for="adult">I’m 14 or older.</label>
+            <p class="helper" id="adult-helper">This waitlist is for adults 14+ in this release. Anyone can watch the film and explore.</p>
+          </div>
+        </div>
+        <p class="error" id="adult-error" role="alert" hidden></p>
+
+        <div class="draft-box">
+          <div class="switch-row">
+            <input id="draft-switch" type="checkbox" role="switch" aria-checked="false"
+                   aria-describedby="draft-helper">
+            <label for="draft-switch">Save my draft for 24 hours</label>
+          </div>
+          <p class="helper" id="draft-helper">Save my email or phone as soon as it’s complete so I can finish here within 24 hours. This won’t join the waitlist or send reminders.</p>
+          <p class="error" id="draft-error" role="alert" hidden></p>
+        </div>
+
+        <div class="step-actions">
+          <button type="button" class="btn btn-primary" id="continue-btn">Continue</button>
+          <button type="button" class="btn btn-text" id="continue-without-saving">Continue without saving</button>
+        </div>
+      </fieldset>
+
+      <!-- STEP 2 -->
+      <fieldset class="step" id="step-2">
+        <legend><span class="step-count">Step 2 of 2</span> What should we build for you?</legend>
+        <p class="helper step-note">Everything on this step is optional. Skip what you like.</p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="given-name" maxlength="100"
+                 placeholder="Your first name is enough">
+        </div>
+
+        <div class="field">
+          <label for="goal">What do you want to become?</label>
+          <input id="goal" name="goal" type="text" maxlength="160"
+                 placeholder="e.g. A product designer, a CA, my own boss…">
+          <div class="check check-inline">
+            <input id="goal-figuring" name="goal_figuring" type="checkbox" value="1">
+            <label for="goal-figuring">I’m figuring it out</label>
+          </div>
+        </div>
+
+        <div class="field">
           <label for="about">About you <span class="optional">(optional)</span></label>
-          <textarea id="about" name="about" rows="3" maxlength="1000" placeholder="Your class, city, what you’re stuck on — anything you want us to know."></textarea>
+          <textarea id="about" name="about" rows="3" maxlength="300"
+                    aria-describedby="about-helper about-count"></textarea>
+          <p class="helper" id="about-helper">What’s one thing you wish was easier right now? Please leave out private details.</p>
+          <p class="count" id="about-count" aria-hidden="true">0 / 300</p>
         </div>
-        <div class="consent">
-          <input id="launch-consent" name="launch_consent" type="checkbox" value="1" required
-                 aria-describedby="consent-error">
-          <label for="launch-consent">Email me when MattrixToppers launches.</label>
+
+        <fieldset class="preference">
+          <legend>What should we send live first?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="preference" value="Class notes"><span>Class notes</span></label>
+            <label class="chip"><input type="radio" name="preference" value="Courses"><span>Courses</span></label>
+            <label class="chip"><input type="radio" name="preference" value="Creator batches"><span>Creator batches</span></label>
+            <label class="chip"><input type="radio" name="preference" value="Internships"><span>Internships</span></label>
+            <label class="chip"><input type="radio" name="preference" value="Résumé tools"><span>Résumé tools</span></label>
+            <label class="chip"><input type="radio" name="preference" value="Surprise me"><span>Surprise me</span></label>
+          </div>
+        </fieldset>
+
+        <div class="check">
+          <input id="launch-consent" name="launch_consent" type="checkbox" value="1"
+                 aria-describedby="launch-helper">
+          <div>
+            <label for="launch-consent">Email me once when MattrixToppers launches.</label>
+            <p class="helper" id="launch-helper">One email, only if you tick this. Your answers above help us plan courses and tools. You can withdraw any time — see <a href="#privacy">Privacy</a>.</p>
+          </div>
         </div>
-        <p class="error" id="consent-error" role="alert" hidden></p>
-        <p class="fineprint">One launch email, nothing spammy. Read our <a href="#privacy">privacy note</a>.</p>
 
         <!-- Honeypot: humans never see or fill this. -->
         <div class="hp" aria-hidden="true">
@@ -135,36 +224,80 @@
         </div>
         <input type="hidden" name="campaign" value="comeback">
 
-        <p class="wa-explain">We’ll save your email and open the community invite. You decide whether to join there.</p>
+        <p class="wa-explain">We’ll save your place first. WhatsApp will ask whether you want to join.</p>
         <div class="actions">
-          <!-- DOM order: email-only first, so pressing Enter defaults to it.
+          <!-- DOM order: email-only first, so pressing Enter defaults to staying.
                Visual order (CSS) puts the WhatsApp action first as primary. -->
           <button class="btn btn-secondary" type="submit" name="intent" value="email" data-intent="email">Just join the waitlist</button>
           <button class="btn btn-primary" type="submit" name="intent" value="whatsapp" data-intent="whatsapp">Join &amp; open WhatsApp ↗</button>
         </div>
-        <p class="promise">One launch email. No need to join a group.</p>
         <p class="status" id="form-status" role="status" aria-live="polite" hidden></p>
-        <div class="handoff" id="handoff" hidden>
-          <a class="btn btn-primary" id="open-whatsapp-again" href="#" rel="noreferrer">Open WhatsApp again</a>
-          <button class="btn btn-secondary" type="button" id="stay-here">Stay here</button>
-        </div>
-      </form>
-    </section>
-  </div>
+        <button type="button" class="btn btn-text" id="back-btn">← Back</button>
+      </fieldset>
+    </form>
 
-  <section class="wrap privacy" id="privacy" aria-labelledby="privacy-heading">
+    <section class="receipt" id="receipt" aria-labelledby="receipt-heading" hidden>
+      <h3 id="receipt-heading" tabindex="-1">You’re on the list.</h3>
+      <p id="receipt-text">Your place is saved.</p>
+      <p class="gift-envelope" id="gift-envelope" hidden>
+        <a class="btn btn-mango" id="gift-link" href="#">Open your surprise pack</a>
+      </p>
+      <div class="wa-opening" id="wa-opening" hidden>
+        <p><strong>Opening WhatsApp…</strong></p>
+        <div class="wa-opening-actions">
+          <a class="btn btn-primary" id="wa-open-now" href="#" rel="noreferrer">Open now</a>
+          <button type="button" class="btn btn-secondary" id="wa-stay">Stay here</button>
+        </div>
+      </div>
+      <p id="receipt-wa" hidden><a id="receipt-wa-link" href="#" rel="noreferrer">Open the WhatsApp community invite</a> — joining there is your choice.</p>
+      <p class="helper">Changed your mind? <a href="#remove">Remove my details</a> · <a href="#alerts">Alert settings</a></p>
+    </section>
+  </section>
+
+  <section class="story" aria-label="Our story">
+    <p class="lead">For the past couple of years, we’ve been sharing things with students in WhatsApp groups and communities. A good set of notes could disappear under a hundred ‘thank you’ messages. So we’re building a place of our own.</p>
+    <details class="transcript">
+      <summary>Read the film as text</summary>
+      <p>Our mascot peeks up, caught working after hours.</p>
+      <p><strong>Mascot:</strong> “Hiii!”</p>
+      <p><strong>Mascot, softer:</strong> “You’re early.”</p>
+      <p>On screen: “We’re still cooking.” Then: “We’re getting ready.”</p>
+      <p>On screen: “Ever imagined getting everything you need for class… without—” The mascot’s paw smacks the sentence shut.</p>
+      <p><strong>Mascot, whispering:</strong> “Let’s keep a little suspense.”</p>
+      <p>The folded slip unrolls into a ruler. Running across it, the mascot releases “Class notes”, “Creator-led classes”, “Internships”, “Résumé tools” and “Learn. Grow. Earn.”</p>
+      <p>On screen: “…without asking ‘send the link again?’”</p>
+      <p><strong>Mascot:</strong> “Oops. Join the waitlist.”</p>
+    </details>
+  </section>
+
+  <section class="info" id="privacy" aria-labelledby="privacy-heading">
     <h2 id="privacy-heading">Privacy, simply</h2>
-    <p>We save what you type here — your name, email, what you want to become, and anything you tell us about yourself — only so we can email you the launch link and build MattrixToppers for students like you.</p>
-    <p>We don’t sell your details, we don’t spam, and joining the waitlist signs you up for nothing else. If you open the WhatsApp invite, joining there is your choice.</p>
-    <p>Want your details removed? Email <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a> and we’ll delete them.</p>
+    <p>When you join, we save your email and anything you chose to tell us on step 2 — your name, what you want to become, about you, and what we should send live first. We use it to hold your place, plan what to build, and, only if you ticked the box, email you once when MattrixToppers launches.</p>
+    <p>A saved draft is different: if you turn on “Save my draft for 24 hours”, we keep just your email or phone so you can finish here within 24 hours. A draft does not join the waitlist and sends no reminders. It expires after 24 hours, and turning the switch off or tapping “Delete draft” removes it. Your phone number is only for that draft and is removed when you finish joining.</p>
+    <p>We don’t sell your details. Joining signs you up for nothing else. If you open the WhatsApp invite, joining there is your choice, and we never send your form answers to WhatsApp.</p>
+    <p>Questions, or want to withdraw? Email <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a>.</p>
+  </section>
+
+  <section class="info" id="remove" aria-labelledby="remove-heading">
+    <h2 id="remove-heading">Remove my details</h2>
+    <p>Email <a href="mailto:shivam@mattrixtoppers.com?subject=Remove%20my%20MattrixToppers%20waitlist%20details">shivam@mattrixtoppers.com</a> from the address you joined with and we’ll delete your waitlist entry and any saved draft. You don’t need to give a reason.</p>
+  </section>
+
+  <section class="info" id="alerts" aria-labelledby="alerts-heading">
+    <h2 id="alerts-heading">Alert settings</h2>
+    <p>The launch email is opt-in: we only send it if you ticked “Email me once when MattrixToppers launches.” To change that choice, email <a href="mailto:shivam@mattrixtoppers.com?subject=MattrixToppers%20launch%20alert%20settings">shivam@mattrixtoppers.com</a> from the address you joined with.</p>
+    <p>Browser notifications, if you ever allow them, are controlled in your browser’s site settings for mattrixtoppers.in — you can turn them off there at any time.</p>
   </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-row">
-    <p>MattrixToppers</p>
-    <p><a href="#privacy">Privacy</a> · <a href="mailto:shivam@mattrixtoppers.com">Remove my email</a> · <a href="#join">Join the waitlist</a></p>
-  </div>
+  <p>MattrixToppers</p>
+  <nav aria-label="Footer">
+    <a href="#privacy">Privacy</a>
+    <a href="#remove">Remove my details</a>
+    <a href="#alerts">Alert settings</a>
+    <a href="#join">Join the waitlist</a>
+  </nav>
 </footer>
-<script src="/assets/motion/motion.js?v=2" data-mt-auto data-asset-base="/assets/motion/assets/" defer></script></body>
+</body>
 </html>
