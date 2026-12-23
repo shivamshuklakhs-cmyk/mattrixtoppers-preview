@@ -11,11 +11,11 @@ ServerSignature Off
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "no-referrer"
   Header always set X-Frame-Options "DENY"
-  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; media-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
   <FilesMatch "\.(?:html)$">
     Header set Cache-Control "public, max-age=300"
   </FilesMatch>
-  <FilesMatch "\.(?:css|js|ttf|svg|png|webp|ico)$">
+  <FilesMatch "\.(?:css|js|ttf|svg|png|webp|ico|mp3)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
@@ -26,6 +26,7 @@ AddType text/javascript .js
 AddType image/svg+xml .svg
 AddType image/webp .webp
 AddType font/ttf .ttf
+AddType audio/mpeg .mp3
 AddType application/manifest+json .webmanifest
 
 <IfModule mod_rewrite.c>

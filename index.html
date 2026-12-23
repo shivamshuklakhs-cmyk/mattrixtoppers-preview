@@ -28,11 +28,10 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/SpaceGrotesk_700Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="/assets/fonts/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/assets/css/film.css">
-<link rel="stylesheet" href="/assets/css/main.css?v=5">
-<script>window.MT_GIFT_ACTIVE=false;fetch('/waitlist-api.php?campaign=1').then(function(r){return r.json()}).then(function(d){window.MT_GIFT_ACTIVE=!!(d.campaign&&d.campaign.active)}).catch(function(){});</script>
-<script src="/assets/js/film.js" defer></script>
-<script src="/assets/js/main.js?v=5" defer></script>
+<link rel="stylesheet" href="/assets/css/film.css?v=7">
+<link rel="stylesheet" href="/assets/css/main.css?v=7">
+<script src="/assets/js/film.js?v=7" defer></script>
+<script src="/assets/js/main.js?v=7" defer></script>
 </head>
 <body>
 
@@ -239,16 +238,11 @@
     <section class="receipt" id="receipt" aria-labelledby="receipt-heading" hidden>
       <h3 id="receipt-heading" tabindex="-1">You’re on the list.</h3>
       <p id="receipt-text">Your place is saved.</p>
-      <div class="surprise" id="surprise">
-        <button type="button" class="btn btn-mango" id="surprise-btn">Open your surprise 🎁</button>
-        <div class="surprise-reveal" id="surprise-reveal" hidden>
-          <img class="surprise-mascot" src="/assets/motion/assets/mascot-small-win.svg" alt="Our mascot laughing with joy" width="220">
-          <p class="surprise-line">Cool! Tum ab hamari elite family ho! 😎</p>
-          <p class="gift-envelope" id="gift-envelope" hidden>
-            <a class="btn btn-secondary" id="gift-link" href="#">Your surprise pack</a>
-          </p>
-          <p><a class="btn btn-primary" id="surprise-wa" href="#" rel="noreferrer">Join WhatsApp community ↗</a></p>
-        </div>
+      <div class="elite-reveal" id="elite-reveal">
+        <img class="elite-mascot" src="/assets/motion/assets/mascot-small-win.svg" alt="Our mascot laughing with joy" width="220">
+        <p class="elite-line">Dekha? Pata tha tum aaoge. Ab tum hamare apne ho. 💚</p>
+        <p class="email-soon">You will get something on your email soon.</p>
+        <p class="elite-wa" id="elite-wa-wrap" hidden><a class="btn btn-primary" id="elite-wa" href="#" rel="noreferrer">Join WhatsApp community ↗</a></p>
       </div>
       <div class="wa-opening" id="wa-opening" hidden>
         <p><strong>Opening WhatsApp…</strong></p>
@@ -263,7 +257,8 @@
     <section class="joined" id="joined" aria-labelledby="joined-heading" hidden>
       <img class="joined-mascot" src="/assets/motion/assets/mascot-wave.svg" alt="Our mascot waving" width="180">
       <h3 id="joined-heading" tabindex="-1">Thank you for joining! 🎉</h3>
-      <p>Your place is saved. Within 24 hours our team will drop something in your email — be ready.</p>
+      <p>Your place is saved.</p>
+      <p class="email-soon">You will get something on your email soon.</p>
       <p>Share with your friends and help us reach more students like you.</p>
       <div class="joined-actions">
         <button type="button" class="btn btn-primary" id="share-btn">Share with friends</button>
@@ -278,14 +273,14 @@
     <details class="transcript">
       <summary>Read the film as text</summary>
       <p>Our mascot peeks up, caught working after hours.</p>
-      <p><strong>Mascot:</strong> “Hiii! Tum early aa gaye... dil khush kar diya!”</p>
-      <p><strong>Mascot, softer:</strong> “Dil khush kar diya!”</p>
+      <p><strong>Mascot:</strong> “Hiii! Pata tha, tum aaoge...”</p>
+      <p><strong>Mascot, softer:</strong> “Dil khush kar diya, sach mein.”</p>
       <p>On screen: “We’re still cooking.” Then: “We’re getting ready.”</p>
       <p>On screen: “Ever imagined getting everything you need for class… without—” The mascot’s paw smacks the sentence shut.</p>
-      <p><strong>Mascot, whispering:</strong> “Shhh... ye secret sirf tumhare liye hai.”</p>
+      <p><strong>Mascot, whispering:</strong> “Shhh... ye secret sirf tumhara hai.”</p>
       <p>The folded slip unrolls into a ruler. Running across it, the mascot releases “Class notes”, “Creator-led classes”, “Internships”, “Résumé tools” and “Learn. Grow. Earn.”</p>
       <p>On screen: “…without asking ‘send the link again?’”</p>
-      <p><strong>Mascot:</strong> “Oops! Waitlist join kar lo... tumhare liye kuch special bachaya hai.”</p>
+      <p><strong>Mascot:</strong> “Oops— waitlist join kar lo na... tumhara hissa bachaya hai. Pakka.”</p>
     </details>
   </section>
 

@@ -1,7 +1,3 @@
-/* MattrixToppers waitlist v3 — settled page.
-Film lives in assets/js/film.js (window.MTFilm); this file owns the page,
-gift line, 2-step form, consented draft and submission.
-Without JS the native form POSTs to /waitlist-api.php with both steps visible. */
 (function () {
 "use strict";
 var CONSENT_VERSION = "2026-12-24-v3";
@@ -28,50 +24,19 @@ if (timer) clearTimeout(timer);
 throw err;
 });
 }
-/* ---------- Replay with sound (permanent) ---------- */
 var replayBtn = document.getElementById("replay-film");
 var filmNote = document.getElementById("film-note");
 if (replayBtn) {
 replayBtn.addEventListener("click", function () {
 if (window.MTFilm && typeof window.MTFilm.replay === "function") {
 if (filmNote) filmNote.hidden = true;
-try { window.MTFilm.replay(); } catch (e) { /* film lane owns failures */ }
+try { window.MTFilm.replay(); } catch (e) {  }
 } else if (filmNote) {
 filmNote.textContent = "The film isn’t available right now. The waitlist below still works.";
 filmNote.hidden = false;
 }
 });
 }
-/* ---------- Gift line: only when the server says the window is active ---------- */
-var giftLine = document.getElementById("gift-line");
-if (giftLine && window.fetch) {
-fetchJSON("/waitlist-api.php?campaign=1", { method: "GET" }, 10000)
-.then(function (r) {
-if (!r.ok) return;
-var c = (r.data && (r.data.campaign || r.data)) || {};
-var active = c.active === true || c.is_active === true || c.gift_active === true;
-var endRaw = c.ends_at_ist || c.ends_at || c.end_at || c.closes_at || c.end || c.expires_at;
-if (!active || !endRaw) return;
-var end = new Date(endRaw);
-if (isNaN(end.getTime()) || end.getTime() <= Date.now()) return;
-var when;
-try {
-when = new Intl.DateTimeFormat("en-IN", {
-timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric",
-hour: "numeric", minute: "2-digit", hour12: true
-}).format(end);
-} catch (e) { return; }
-giftLine.textContent = "Join by " + when +
-" IST and open one of three free student packs. Yours is a surprise.";
-giftLine.hidden = false;
-var msLeft = end.getTime() - Date.now();
-if (msLeft < 2147483647) {
-setTimeout(function () { giftLine.hidden = true; giftLine.textContent = ""; }, msLeft);
-}
-})
-.catch(function () { /* no gift line unless eligibility is established */ });
-}
-/* ---------- Form ---------- */
 var form = document.getElementById("waitlist-form");
 if (!form || !window.fetch) return;
 form.noValidate = true; // JS shows exact inline messages; native validation stays for no-JS.
@@ -84,7 +49,6 @@ var draftError = $("draft-error"), draftStatus = $("draft-status"),
 draftStatusText = $("draft-status-text"), deleteDraftBtn = $("delete-draft");
 var status = $("form-status");
 var receipt = $("receipt"), receiptHeading = $("receipt-heading"), receiptText = $("receipt-text");
-var giftEnvelope = $("gift-envelope"), giftLink = $("gift-link");
 var waOpening = $("wa-opening"), waOpenNow = $("wa-open-now"), waStay = $("wa-stay");
 var receiptWa = $("receipt-wa"), receiptWaLink = $("receipt-wa-link");
 var submitButtons = Array.prototype.slice.call(form.querySelectorAll('button[type="submit"]'));
@@ -132,7 +96,6 @@ return d.length >= 6 && d.length <= 14 && (cc.length + d.length) >= 8 &&
 (cc.length + d.length) <= 15;
 }
 function phoneE164() { return countryCode.value + phoneDigits(); }
-/* ----- Step navigation (values are kept; nothing is sent on Continue) ----- */
 var currentStep = 1;
 function showStep(n, focusEl) {
 currentStep = n;
@@ -173,8 +136,6 @@ countryCode.addEventListener("change", scheduleDraftSave);
 adult.addEventListener("change", function () {
 clearError(adultError, null); scheduleDraftSave();
 });
-/* ----- Consented draft: adult + switch ON + one complete valid contact,
-saved once after 800ms idle. No keystroke stream, no blur upload. ----- */
 var draftTimer = null;
 var draftGeneration = 0;      // bumped on switch-off/delete/submit: late writes are dropped + cleaned
 var draftSaved = false;
@@ -226,6 +187,7 @@ body: JSON.stringify(payload)
 }).then(function (r) {
 draftInFlight = false;
 if (generation !== draftGeneration) {
+// Switched off / deleted / submitted while saving: remove whatever landed.
 if (!draftSwitch.checked) deleteDraftRequest();
 return;
 }
@@ -294,7 +256,6 @@ draftSwitch.setAttribute("aria-checked", "false");
 }
 deleteDraft();
 });
-/* ----- Resume a saved draft on this device (raw contact never shown in the banner) ----- */
 var resumeData = null;
 fetchJSON("/draft-api.php", {
 method: "POST",
@@ -306,7 +267,7 @@ if (r.ok && d && (d.email || d.phone)) {
 resumeData = d;
 $("draft-resume").hidden = false;
 }
-}).catch(function () { /* no draft endpoint / no draft: stay silent */ });
+}).catch(function () {  });
 $("delete-draft-resume").addEventListener("click", function () {
 resumeData = null;
 $("draft-resume").hidden = true;
@@ -340,7 +301,6 @@ setDraftIndicator(true, "Draft saved. You can finish here within 24 hours.");
 $("draft-resume").hidden = true;
 showStep(1, email);
 });
-/* ----- Step 2 helpers ----- */
 var about = $("about"), aboutCount = $("about-count");
 about.addEventListener("input", function () {
 aboutCount.textContent = about.value.length + " / 300";
@@ -349,7 +309,6 @@ var goal = $("goal"), goalFiguring = $("goal-figuring");
 goalFiguring.addEventListener("change", function () {
 goal.disabled = goalFiguring.checked;
 });
-/* ----- Submit ----- */
 var sending = false;
 var redirectTimer = null;
 var idempotencyKey = null;
@@ -365,6 +324,7 @@ function safeHttpsUrl(u) {
 if (!u || typeof u !== "string") return null;
 try {
 var parsed = new URL(u, window.location.origin);
+// Same-origin paths are fine on any scheme; off-site must be https.
 if (parsed.origin === window.location.origin) return parsed.href;
 return parsed.protocol === "https:" ? parsed.href : null;
 } catch (e) { return null; }
@@ -396,12 +356,56 @@ var joinedReplay = $("joined-replay");
 if (joinedReplay) joinedReplay.addEventListener("click", function () {
 if (window.MTFilm && typeof window.MTFilm.replay === "function") window.MTFilm.replay();
 });
-var surpriseBtn = $("surprise-btn"), surpriseReveal = $("surprise-reveal"), surpriseWa = $("surprise-wa");
-if (surpriseBtn) surpriseBtn.addEventListener("click", function () {
-surpriseBtn.hidden = true;
-if (surpriseReveal) surpriseReveal.hidden = false;
-try { var a = new Audio("/assets/audio/surprise.mp3"); a.play().catch(function () {}); } catch (e) {}
+var eliteWa = $("elite-wa"), eliteWaWrap = $("elite-wa-wrap");
+var surpriseAudio = null;
+function makeSurpriseAudio() {
+if (surpriseAudio) return surpriseAudio;
+surpriseAudio = document.createElement("audio");
+surpriseAudio.preload = "auto";
+surpriseAudio.setAttribute("playsinline", "");
+surpriseAudio.volume = 1;
+surpriseAudio.src = "/assets/audio/surprise.mp3";
+surpriseAudio.style.display = "none";
+document.body.appendChild(surpriseAudio);
+try { surpriseAudio.load(); } catch (e) {}
+return surpriseAudio;
+}
+function unlockSurpriseAudio() {
+// Called synchronously in the submit tap. The sting itself fires after
+// the async save, outside any gesture, so mobile browsers block a fresh
+// Audio() there. Play+pause inside the tap unlocks this element (and
+// the iOS audio session via a silent buffer) for the later play().
+try {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (AC) {
+var ctx = unlockSurpriseAudio.ctx || (unlockSurpriseAudio.ctx = new AC());
+if (ctx.state === "suspended") ctx.resume();
+var src = ctx.createBufferSource();
+src.buffer = ctx.createBuffer(1, 1, 22050);
+src.connect(ctx.destination); src.start(0);
+}
+} catch (e) {}
+try {
+var a = makeSurpriseAudio();
+var p = a.play();
+if (p && p.then) p.then(function () { a.pause(); if (a.readyState >= 1) a.currentTime = 0; }, function () {});
+else { a.pause(); }
+} catch (e) {}
+}
+function playEliteAudio() {
+// Faaah + voice sting on successful submit, on the element unlocked
+// during the submit tap (see unlockSurpriseAudio).
+try {
+var a = makeSurpriseAudio();
+if (a.error || a.networkState === 3) { a.src = "/assets/audio/surprise.mp3"; a.load(); }
+a.muted = false; a.volume = 1;
+if (a.readyState >= 1 && a.currentTime > 0.05) a.currentTime = 0;
+var p = a.play();
+if (p && p.catch) p.catch(function () {
+try { a.load(); a.play().catch(function () {}); } catch (e) {}
 });
+} catch (e) {}
+}
 function showReceipt(data, intent, launchConsent) {
 markJoined();
 form.hidden = true;
@@ -409,17 +413,13 @@ receipt.hidden = false;
 receiptText.textContent = launchConsent
 ? "Your place is saved. We’ll email you once when MattrixToppers launches."
 : "Your place is saved. You didn’t ask for a launch email, so we won’t send one.";
-var giftUrl = safeHttpsUrl(data.gift_url || data.envelope_url ||
-(data.gift && (data.gift.url || data.gift.envelope_url)));
-if (giftUrl) {
-giftLink.href = giftUrl;
-giftEnvelope.hidden = false;
-}
+playEliteAudio();
 var waUrl = safeHttpsUrl(data.whatsapp_url);
 if (waUrl) {
 receiptWaLink.href = waUrl;
 receiptWa.hidden = false;
-if (surpriseWa) surpriseWa.href = waUrl;
+if (eliteWa) eliteWa.href = waUrl;
+if (eliteWaWrap) eliteWaWrap.hidden = false;
 }
 receiptHeading.focus();
 if (intent === "whatsapp") {
@@ -442,6 +442,8 @@ receiptHeading.focus();
 });
 form.addEventListener("submit", function (event) {
 event.preventDefault();
+unlockSurpriseAudio(); // synchronous in the tap: unlock sting for post-save play
+// Enter on step 1 continues; it never submits past step 2.
 if (currentStep === 1) {
 if (validateStep1()) showStep(2, $("name"));
 return;
@@ -466,6 +468,7 @@ intent: intent,
 campaign: "comeback",
 consent_version: CONSENT_VERSION,
 website: ($("website") || {}).value || ""
+// Phone is draft-only: it is deliberately not sent on completion.
 };
 var signature = JSON.stringify(payload);
 if (!idempotencyKey || signature !== idempotencySignature) {
