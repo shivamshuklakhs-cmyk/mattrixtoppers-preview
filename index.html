@@ -33,6 +33,9 @@
 <link rel="stylesheet" href="/assets/motion/motion.css"></head>
 <body>
 <a class="skip" href="#join">Skip to the waitlist form</a>
+<noscript><style>#intro-overlay{display:none!important}</style></noscript>
+<div id="intro-overlay" role="dialog" aria-label="MattrixToppers introduction">
+  <button type="button" id="intro-skip">Skip intro</button>
 
 <header class="stage">
   <div class="wrap stage-grid">
@@ -63,8 +66,20 @@
     </div>
   </div>
 </header>
+</div>
 
 <main class="paper">
+  <section class="wrap hero">
+    <p class="brand"><img src="/assets/img/Signature-White.svg" alt="MattrixToppers" width="220" height="52"></p>
+    <div class="hero-row">
+      <div>
+        <h1>We’re coming back.<span class="hand">With a place of our own.</span></h1>
+        <p class="hero-sub">Courses, live batches with creators, résumé tools and opportunities — one home for students. Join the waitlist and we’ll email you the launch link.</p>
+        <p><a class="btn btn-primary hero-cta" href="#join">Join the waitlist</a></p>
+      </div>
+      <img class="hero-mascot" src="/assets/motion/assets/mascot-wave.svg" alt="" width="320" height="320">
+    </div>
+  </section>
   <div class="wrap columns">
     <section class="story" aria-label="About the comeback">
       <p class="lead">For the past couple of years, we’ve been with students in WhatsApp groups and communities. You’d find something useful on Monday. By Friday, you’d be asking for the link again.</p>
@@ -82,9 +97,17 @@
 
     <section class="join" id="join" aria-labelledby="join-heading">
       <h2 id="join-heading">Get the launch link</h2>
-      <p class="join-sub">For students aged 18 and over.</p>
+      <p class="join-sub">Every student is welcome — school, college, or figuring it out.</p>
 
       <form id="waitlist-form" method="post" action="/waitlist-api.php" accept-charset="UTF-8">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="e.g. Aarav">
+        </div>
+        <div class="field">
+          <label for="goal">What do you want to become?</label>
+          <input id="goal" name="goal" type="text" maxlength="160" required placeholder="e.g. A product designer, a CA, my own boss…">
+        </div>
         <div class="field">
           <label for="email">Email address</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email"
@@ -93,13 +116,17 @@
           <p class="error" id="email-error" role="alert" hidden></p>
         </div>
 
+        <div class="field">
+          <label for="about">About you <span class="optional">(optional)</span></label>
+          <textarea id="about" name="about" rows="3" maxlength="1000" placeholder="Your class, city, what you’re stuck on — anything you want us to know."></textarea>
+        </div>
         <div class="consent">
-          <input id="adult-consent" name="adult_consent" type="checkbox" value="1" required
+          <input id="launch-consent" name="launch_consent" type="checkbox" value="1" required
                  aria-describedby="consent-error">
-          <label for="adult-consent">I’m 18 or older and I’d like MattrixToppers to email me when it launches.</label>
+          <label for="launch-consent">Email me when MattrixToppers launches.</label>
         </div>
         <p class="error" id="consent-error" role="alert" hidden></p>
-        <p class="fineprint">Under 18? Please don’t join the waitlist — this list is only for students aged 18 and over. Read our <a href="#privacy">privacy notice</a> before you submit.</p>
+        <p class="fineprint">One launch email, nothing spammy. Read our <a href="#privacy">privacy note</a>.</p>
 
         <!-- Honeypot: humans never see or fill this. -->
         <div class="hp" aria-hidden="true">
@@ -126,16 +153,10 @@
   </div>
 
   <section class="wrap privacy" id="privacy" aria-labelledby="privacy-heading">
-    <h2 id="privacy-heading">Privacy notice</h2>
-    <p><strong>Who runs this waitlist.</strong> MattrixToppers operates this waitlist. For privacy questions, access, correction or removal, contact <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a>.</p>
-    <p><strong>What we collect.</strong> Only the email address you submit, the time you gave your 18+ launch consent, the version of this notice you agreed to, and a campaign code identifying this comeback waitlist. We do not ask for or store your phone number, résumé, exact age, college, or whether you joined any WhatsApp community.</p>
-    <p><strong>Why.</strong> To send you one email with the launch link when MattrixToppers launches. We will not use this list for unrelated campaigns, and joining does not sign you up for anything else.</p>
-    <p><strong>Who processes it.</strong> Our hosting provider (Hostinger) serves this page and receives your submission, and our database provider (Supabase) stores the waitlist entry. The list is private: it is not published, sold, or readable from your browser. We use no marketing pixels or session recording on this form.</p>
-    <p><strong>WhatsApp choice.</strong> If you choose “Join &amp; open WhatsApp”, we save your email first, then open the community invite. Opening the invite is handled by WhatsApp (Meta) under its own terms and privacy policy. We do not receive your phone number or membership status from that click, and you decide whether to join there.</p>
-    <p><strong>How long we keep it.</strong> We plan to delete waitlist entries within 30 days after the launch email is sent. If we have not launched within six months, we will review the list and delete entries unless we have refreshed your permission.</p>
-    <p><strong>Your choices.</strong> You can withdraw at any time before launch by emailing <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a> from the address you joined with and asking to be removed; we will delete or suppress that entry so it receives no launch email. You can also ask what we hold about you or ask us to correct it at the same address.</p>
-    <p><strong>Age.</strong> This waitlist is for students aged 18 and over. Please do not submit an email address if you are under 18.</p>
-    <p class="fineprint">Notice version 2026-12-23-v1.</p>
+    <h2 id="privacy-heading">Privacy, simply</h2>
+    <p>We save what you type here — your name, email, what you want to become, and anything you tell us about yourself — only so we can email you the launch link and build MattrixToppers for students like you.</p>
+    <p>We don’t sell your details, we don’t spam, and joining the waitlist signs you up for nothing else. If you open the WhatsApp invite, joining there is your choice.</p>
+    <p>Want your details removed? Email <a href="mailto:shivam@mattrixtoppers.com">shivam@mattrixtoppers.com</a> and we’ll delete them.</p>
   </section>
 </main>
 

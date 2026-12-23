@@ -80,3 +80,34 @@ h1 .hand{display:block;font-family:"Caveat",cursive;font-weight:700;font-size:cl
   .columns{grid-template-columns:1fr}
 }
 @media (forced-colors:active){.btn{border-color:ButtonText}}
+
+/* Full-page cinematic intro overlay */
+#intro-overlay{position:fixed;inset:0;z-index:60;background:#000;animation:mt-intro-failsafe .6s ease 9s forwards}
+#intro-overlay .stage{height:100svh;padding:0;display:flex}
+#intro-overlay .stage-grid{flex:1}
+#intro-overlay .mt-stage{min-height:100svh}
+#intro-overlay.done{opacity:0;pointer-events:none;transition:opacity .6s ease}
+@keyframes mt-intro-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+#intro-skip{position:absolute;z-index:70;right:max(1rem,env(safe-area-inset-right));top:max(1rem,env(safe-area-inset-top));min-height:44px;padding:.6rem 1.1rem;border-radius:999px;border:1px solid rgb(253 246 237/.55);background:transparent;color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
+#intro-skip:hover{border-color:var(--paper)}
+body.intro-lock{overflow:hidden}
+@media (prefers-reduced-motion:reduce){#intro-overlay{display:none!important}}
+
+/* Hero after intro */
+.hero{background:var(--ink);color:var(--paper);border-radius:24px;padding:clamp(1.5rem,5vw,3rem);margin-bottom:clamp(2rem,6vw,4rem)}
+.hero .brand{margin-bottom:1rem}
+.hero-row{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;align-items:center}
+.hero-sub{font-size:1.25rem;color:var(--mist);max-width:34rem}
+.hero-cta{margin-top:.5rem}
+.hero-mascot{width:min(20rem,100%);height:auto;margin-inline:auto}
+@media (max-width:52rem){.hero-row{grid-template-columns:1fr}.hero-mascot{width:min(13rem,60vw)}}
+
+/* New form fields */
+.field{margin-bottom:1.1rem}
+.field input[type="text"],.field textarea{width:100%;min-height:52px;padding:.7rem .9rem;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--grey);border-radius:var(--radius)}
+.field textarea{resize:vertical}
+.field .optional{font-weight:400;color:var(--slate)}
+#intro-overlay .wrap{max-width:none;padding:0}
+#intro-overlay .stage-grid{display:block}
+#intro-overlay .brand{display:none}
+#intro-overlay .mt-stage{width:100vw}

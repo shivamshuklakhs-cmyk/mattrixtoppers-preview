@@ -26,8 +26,8 @@
 declare(strict_types=1);
 
 const MT_CAMPAIGNS = ['comeback'];
-const MT_NOTICE_VERSION = '2026-12-23-v1';
-const MT_MAX_BODY = 8192;
+const MT_NOTICE_VERSION = '2026-12-23-v2';
+const MT_MAX_BODY = 16384;
 const MT_RATE_WINDOW = 600;          // 10 minutes
 const MT_RATE_IP_MAX = 20;           // generous: shared campus networks
 const MT_RATE_EMAIL_MAX = 5;
@@ -125,13 +125,13 @@ function mt_html_error(int $status, string $message, string $email, bool $consen
         . '<title>MattrixToppers — We’re coming back.</title>'
         . '<link rel="stylesheet" href="/assets/css/main.css"></head><body>'
         . '<main class="paper"><div class="wrap"><section class="join" id="join">'
-        . '<h2>Get the launch link</h2><p class="join-sub">For students aged 18 and over.</p>'
+        . '<h2>Get the launch link</h2><p class="join-sub">Every student is welcome.</p>'
         . '<p class="error" role="alert">' . $m . '</p>'
         . '<form method="post" action="/waitlist-api.php" accept-charset="UTF-8">'
         . '<div class="field"><label for="email">Email address</label>'
         . '<input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required value="' . $e . '"></div>'
-        . '<div class="consent"><input id="adult-consent" name="adult_consent" type="checkbox" value="1" required' . $checked . '>'
-        . '<label for="adult-consent">I’m 18 or older and I’d like MattrixToppers to email me when it launches.</label></div>'
+        . '<div class="consent"><input id="launch-consent" name="launch_consent" type="checkbox" value="1" required' . $checked . '>'
+        . '<label for="launch-consent">Email me when MattrixToppers launches.</label></div>'
         . '<p class="fineprint">Read our <a href="/#privacy">privacy notice</a> before you submit.</p>'
         . '<div class="hp" aria-hidden="true"><label for="website">Website</label>'
         . '<input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>'
@@ -241,7 +241,7 @@ function mt_rate_limit(string $key, int $max): ?int
 
 /* ---------- Supabase insert ---------- */
 /** Returns true on durable save (incl. duplicate), false on DB failure. */
-function mt_supabase_insert(string $emailNormalised, string $campaign): bool
+function mt_supabase_insert(string $emailNormalised, string $campaign, array $extra = []): bool
 {
     $base = mt_config('SUPABASE_URL');
     $key = mt_config('SUPABASE_SERVICE_ROLE_KEY');
@@ -250,14 +250,22 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
     }
     $url = rtrim($base, '/')
         . '/rest/v1/mt_waitlist';
-    $body = json_encode([[
+    $row = [
         'email_normalised' => $emailNormalised,
         'campaign_id' => $campaign,
+        // Consent to the launch email (column name kept for policy compatibility;
+        // the waitlist is open to students of every age).
         'adult_affirmed' => true,
         'consent_at' => gmdate('Y-m-d\TH:i:s\Z'),
         'notice_version' => MT_NOTICE_VERSION,
         'state' => 'active',
-    ]]);
+    ];
+    foreach (['name', 'goal', 'about'] as $k) {
+        if (!empty($extra[$k])) {
+            $row[$k] = $extra[$k];
+        }
+    }
+    $body = json_encode([$row]);
     $headers = [
         'apikey: ' . $key,
         'Authorization: Bearer ' . $key,
@@ -267,12 +275,13 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
         'Prefer: return=minimal',
     ];
 
+    $send = function (string $payload) use ($url, $headers): int {
     $status = 0;
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => $body,
+            CURLOPT_POSTFIELDS => $payload,
             CURLOPT_HTTPHEADER => $headers,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT => 5,
@@ -285,7 +294,7 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
         $ctx = stream_context_create(['http' => [
             'method' => 'POST',
             'header' => implode("\r\n", $headers),
-            'content' => $body,
+            'content' => $payload,
             'timeout' => 5,
             'ignore_errors' => true,
         ]]);
@@ -296,7 +305,16 @@ function mt_supabase_insert(string $emailNormalised, string $campaign): bool
             }
         }
     }
-    // 201 created, 200/204 ignored-duplicate, 409 unique race — all durable.
+    return $status;
+    };
+    $status = $send($body);
+    if ($status === 400 && count($row) > 6) {
+        // Optional profile columns may not exist yet — save the essentials.
+        $baseRow = array_intersect_key($row, array_flip(
+            ['email_normalised', 'campaign_id', 'adult_affirmed', 'consent_at', 'notice_version', 'state']));
+        $status = $send(json_encode([$baseRow]));
+    }
+    // 201 created, 409 duplicate — both durable, never reactivates.
     return in_array($status, [200, 201, 204, 409], true);
 }
 
@@ -332,7 +350,7 @@ if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== false) {
 }
 
 $emailRaw = is_string($input['email'] ?? null) ? trim($input['email']) : '';
-$consentRaw = $input['adult_consent'] ?? null;
+$consentRaw = $input['launch_consent'] ?? ($input['adult_consent'] ?? null);
 $consent = $consentRaw === true || $consentRaw === 1
     || (is_string($consentRaw) && in_array(strtolower($consentRaw), ['1', 'on', 'true', 'yes'], true));
 $intent = ($input['intent'] ?? 'email') === 'whatsapp' ? 'whatsapp' : 'email';
@@ -366,7 +384,7 @@ if (!$validEmail) {
     mt_fail(422, 'invalid_email', 'Check your email address. It looks like something’s missing.', $emailRaw, $consent);
 }
 if (!$consent) {
-    mt_fail(422, 'consent_required', 'Please confirm you’re 18 or older and would like the launch email.', $emailRaw, $consent);
+    mt_fail(422, 'consent_required', 'Please tick the box so we can email you at launch.', $emailRaw, $consent);
 }
 
 // Normalisation: trim + lowercase whole address; plus tags and dots preserved.
@@ -377,7 +395,16 @@ if ($retry !== null) {
     mt_fail(429, 'rate_limited', 'Please wait a moment, then try again.', $emailRaw, $consent, $retry);
 }
 
-if (!mt_supabase_insert($emailNormalised, $campaign)) {
+$clean = function ($v, int $max): string {
+    $v = is_string($v) ? trim(strip_tags($v)) : '';
+    return function_exists('mb_substr') ? mb_substr($v, 0, $max) : substr($v, 0, $max);
+};
+$extra = [
+    'name' => $clean($input['name'] ?? '', 100),
+    'goal' => $clean($input['goal'] ?? '', 160),
+    'about' => $clean($input['about'] ?? '', 1000),
+];
+if (!mt_supabase_insert($emailNormalised, $campaign, $extra)) {
     mt_fail(503, 'save_failed', 'We couldn’t confirm that save. Your email is still here. Try again.', $emailRaw, $consent, 30);
 }
 

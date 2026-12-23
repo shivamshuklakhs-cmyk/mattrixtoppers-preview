@@ -1,3 +1,29 @@
+/* Full-page intro: plays on every load, auto-disappears, skippable. */
+(function () {
+  "use strict";
+  var overlay = document.getElementById("intro-overlay");
+  if (!overlay) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (reduced || saveData || window.location.hash === "#join") { overlay.remove(); return; }
+  try { window.localStorage.removeItem("mt:intro-seen:v1"); } catch (e) {}
+  document.body.classList.add("intro-lock");
+  var done = false;
+  function finish() {
+    if (done) return; done = true;
+    var skip = overlay.querySelector(".mt-btn--skip");
+    if (skip && !skip.hidden) skip.click();
+    overlay.classList.add("done");
+    document.body.classList.remove("intro-lock");
+    setTimeout(function () { overlay.remove(); }, 700);
+  }
+  document.getElementById("intro-skip").addEventListener("click", finish);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") finish(); });
+  var stage = document.getElementById("mt-stage");
+  if (stage) stage.addEventListener("mt:settled", function () { setTimeout(finish, 400); });
+  setTimeout(finish, 7500); // cinematic, then the page opens
+})();
+
 /* Progressive enhancement only: without this file the native form POSTs to
    /waitlist-api.php and the server answers with a 303 receipt. */
 (function () {
@@ -7,7 +33,7 @@
   form.noValidate = true; // JS shows the exact inline messages; native validation stays for no-JS.
 
   var email = document.getElementById("email");
-  var consent = document.getElementById("adult-consent");
+  var consent = document.getElementById("launch-consent");
   var emailError = document.getElementById("email-error");
   var consentError = document.getElementById("consent-error");
   var status = document.getElementById("form-status");
@@ -21,7 +47,7 @@
 
   var MSG = {
     invalidEmail: "Check your email address. It looks like something’s missing.",
-    noConsent: "Please confirm you’re 18 or older and would like the launch email.",
+    noConsent: "Please tick the box so we can email you at launch.",
     sending: "Saving your spot…",
     saved: "You’re on the list. We’ll send the link here.",
     opening: "Opening the community invite…",
@@ -95,8 +121,11 @@
       referrerPolicy: "no-referrer",
       signal: controller ? controller.signal : undefined,
       body: JSON.stringify({
+        name: (document.getElementById("name") || {}).value || "",
+        goal: (document.getElementById("goal") || {}).value || "",
+        about: (document.getElementById("about") || {}).value || "",
         email: email.value.trim(),
-        adult_consent: true,
+        launch_consent: true,
         intent: intent,
         campaign: "comeback",
         website: (document.getElementById("website") || {}).value || ""
