@@ -1,5 +1,5 @@
 /* Progressive enhancement only: without this file the native form POSTs to
-   /api/v1/waitlist and the server answers with a 303 receipt. */
+   /waitlist-api.php and the server answers with a 303 receipt. */
 (function () {
   "use strict";
   var form = document.getElementById("waitlist-form");
@@ -88,7 +88,7 @@
     var controller = window.AbortController ? new AbortController() : null;
     var timeout = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
 
-    fetch("/api/v1/waitlist", {
+    fetch("/waitlist-api.php", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       credentials: "same-origin",
