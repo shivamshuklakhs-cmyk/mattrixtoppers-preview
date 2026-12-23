@@ -1,0 +1,12 @@
+{
+  "name": "MattrixToppers",
+  "short_name": "MattrixToppers",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#102E24",
+  "theme_color": "#102E24",
+  "icons": [
+    { "src": "/assets/img/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/img/favicon-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

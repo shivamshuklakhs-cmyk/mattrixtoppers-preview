@@ -1,0 +1,77 @@
+# MattrixToppers waitlist — Hostinger LiteSpeed routing (MT-WL-01 §6)
+# Deploy this file in the mattrixtoppers.in document root with the site/ tree.
+# If HTTPS redirect loops on the host, comment out the HTTPS block and fix
+# SSL at the host first — do not ship with a loop.
+
+Options -Indexes
+DirectoryIndex index.html
+ServerSignature Off
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set X-Frame-Options "DENY"
+  Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'"
+  <FilesMatch "\.(?:html)$">
+    Header set Cache-Control "public, max-age=300"
+  </FilesMatch>
+  <FilesMatch "\.(?:css|js|ttf|svg|png|webp|ico)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# Correct MIME types (never HTML as JS/CSS)
+AddType text/css .css
+AddType text/javascript .js
+AddType image/svg+xml .svg
+AddType image/webp .webp
+AddType font/ttf .ttf
+AddType application/manifest+json .webmanifest
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # HTTPS (canonical host is mattrixtoppers.in; www only if it is an owned alias)
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Ownership challenges (real files only)
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^\.well-known/ - [L]
+
+  # Never serve internals, even if uploaded by mistake
+  RewriteRule (^|/)\. - [F,L]
+  RewriteRule \.(?:sql|md|env|ini|log|bak|dist)$ - [F,L,NC]
+  RewriteRule ^(?:supabase|config|private)(?:/|$) - [F,L,NC]
+  RewriteRule ^mt-waitlist-config\.php$ - [F,L,NC]
+
+  # Waitlist API: explicit route, method preserved (internal rewrite, no body redirect)
+  RewriteRule ^api/v1/waitlist/?$ api/v1/waitlist.php [L]
+  # Any other API path fails closed — no HTML redirect, no old data
+  RewriteRule ^api(?:/|$) - [R=404,L]
+
+  # Canonical waitlist at /
+  RewriteRule ^$ index.html [L]
+
+  # Receipt (utility route for the native POST -> 303 flow)
+  RewriteRule ^receipt/?$ receipt.php [L]
+
+  # Real built assets / utility files serve as themselves
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  # Missing assets are a real 404, never the homepage
+  RewriteRule \.(?:css|js|mjs|map|json|png|jpe?g|gif|webp|svg|ico|ttf|woff2?|mp3|wav|mp4|webmanifest|txt|xml|pdf|php)$ - [R=404,L,NC]
+
+  # Non-GET to anything else: fail closed (no redirect of a request body)
+  RewriteCond %{REQUEST_METHOD} !^(?:GET|HEAD)$
+  RewriteRule ^ - [R=404,L]
+
+  # Every other page path (old app, /waitlist, dashboard, unknown slugs,
+  # mixed case, trailing slash): one temporary 302 to /, query dropped.
+  RewriteRule ^ / [R=302,L,QSD]
+</IfModule>
+
+# If mod_rewrite is unavailable the site must not silently expose old pages:
+# verify in QA that /old-page returns 302 and /assets/missing.js returns 404.
+ErrorDocument 404 "Not found"

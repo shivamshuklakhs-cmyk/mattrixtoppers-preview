@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /receipt/
+
+Sitemap: https://mattrixtoppers.in/sitemap.xml
